@@ -1,0 +1,75 @@
+class Employee {
+    String name;
+    int id;
+    double baseSalary;
+
+    Employee(String name, int id, double baseSalary) {
+        this.name = name;
+        this.id = id;
+        this.baseSalary = baseSalary;
+    }
+
+    double calculateSalary() {
+        return baseSalary;
+    }
+
+    void display() {
+        System.out.println("Employee ID: " + id);
+        System.out.println("Name: " + name);
+        System.out.println("Base Salary: " + baseSalary);
+    }
+}
+
+class Manager extends Employee {
+    double bonus;
+
+    Manager(String name, int id, double baseSalary, double bonus) {
+        super(name, id, baseSalary); // calling parent constructor
+        this.bonus = bonus;
+    }
+
+    double calculateSalary() {
+        return baseSalary + bonus;
+    }
+}
+
+class Developer extends Employee {
+    double overtimePay;
+
+    Developer(String name, int id, double baseSalary, double overtimePay) {
+        super(name, id, baseSalary);
+        this.overtimePay = overtimePay;
+    }
+
+    double calculateSalary() {
+        return baseSalary + overtimePay;
+    }
+}
+
+public class SalaryProgram {
+    public static void main(String[] args) {
+        Employee e1 = new Manager("Alice", 101, 50000, 10000);
+        Employee e2 = new Developer("Bob", 102, 40000, 5000);
+
+        e1.display();
+        System.out.println("Total Salary: " + e1.calculateSalary());
+        System.out.println("-------------------");
+        e2.display();
+        System.out.println("Total Salary: " + e2.calculateSalary());
+    }
+}
+
+
+
+
+OUTPUT:
+
+Employee ID: 101
+Name: Alice
+Base Salary: 50000.0
+Total Salary: 60000.0
+-------------------
+Employee ID: 102
+Name: Bob
+Base Salary: 40000.0
+Total Salary: 45000.0
